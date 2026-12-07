@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elsie's Birthday — My Favorite Person</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-dark: #140509;
+      --bg-mid: #280812;
+      --bg-glow: #5b1027;
+      --accent-rose: #e86ca0;
+      --accent-gold: #f4b876;
+      --text-main: #f9eef2;
+      --text-muted: #c9a7b3;
+      --card-bg: rgba(34, 8, 17, 0.72);
+      --card-border: rgba(244, 184, 118, 0.16);
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 75% 18%, rgba(122, 18, 52, 0.58) 0%, transparent 48%),
+        radial-gradient(circle at 20% 55%, rgba(86, 12, 36, 0.48) 0%, transparent 52%),
+        radial-gradient(circle at 50% 95%, rgba(65, 10, 28, 0.65) 0%, transparent 55%),
+        linear-gradient(180deg, #1a050c 0%, #240711 35%, #160409 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    /* ================= INTRO VIEWFINDER & APP SPLASH ================= */
+    #intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #070204;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s var(--ease-out-expo), visibility 0.45s var(--ease-out-expo);
+    }
+
+    #intro-splash.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .viewfinder {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      animation: viewfinderPulse 1.4s ease-in-out infinite;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .viewfinder span {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-color: rgba(255, 255, 255, 0.92);
+      border-style: solid;
+      border-width: 0;
+    }
+
+    .vf-tl { top: 0; left: 0; border-top-width: 4px !important; border-left-width: 4px !important; border-top-left-radius: 10px; }
+    .vf-tr { top: 0; right: 0; border-top-width: 4px !important; border-right-width: 4px !important; border-top-right-radius: 10px; }
+    .vf-bl { bottom: 0; left: 0; border-bottom-width: 4px !important; border-left-width: 4px !important; border-bottom-left-radius: 10px; }
+    .vf-br { bottom: 0; right: 0; border-bottom-width: 4px !important; border-right-width: 4px !important; border-bottom-right-radius: 10px; }
+
+    @keyframes viewfinderPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.75; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+
+    .splash-badge {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #2d8cff, #1558c0);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 16px 40px rgba(21, 88, 192, 0.45);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.3s var(--ease-out-expo), transform 0.4s var(--ease-out-expo);
+    }
+
+    .splash-badge.show {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .compass-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      display: grid;
+      place-items: center;
+    }
+
+    .compass-needle {
+      width: 8px;
+      height: 26px;
+      transform: rotate(35deg);
+      background: linear-gradient(to top, #ffffff 50%, #ff5c77 50%);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+
+    /* ================= AMBIENT PARTICLES ================= */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 184, 118, 0.7), rgba(232, 108, 160, 0.12) 70%, transparent);
+      animation: floatUp linear infinite;
+      opacity: 0.45;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) translateX(0px) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.55;
+      }
+      50% {
+        transform: translateY(48vh) translateX(14px) scale(1);
+      }
+      85% {
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(-10vh) translateX(-10px) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* ================= PASSCODE GATE ================= */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(115, 16, 48, 0.68) 0%, rgba(18, 4, 9, 0.97) 75%);
+      transition: opacity 0.55s var(--ease-out-expo), visibility 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(29, 7, 15, 0.88);
+      border: 1px solid rgba(232, 108, 160, 0.25);
+      border-radius: 22px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7), 0 0 40px rgba(232, 108, 160, 0.14);
+      backdrop-filter: blur(14px);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .lock-card.shake {
+      animation: shake 0.38s ease;
+    }
+
+    .lock-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+
+    .lock-title {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .lock-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .code-inputs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .code-digit {
+      width: 52px;
+      height: 60px;
+      border-radius: 14px;
+      border: 1px solid rgba(244, 184, 118, 0.3);
+      background: rgba(13, 3, 7, 0.8);
+      color: #fff;
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease-out-expo);
+    }
+
+    .code-digit:focus {
+      border-color: var(--accent-rose);
+      box-shadow: 0 0 0 3px rgba(232, 108, 160, 0.22);
+      transform: translateY(-3px);
+    }
+
+    .lock-btn {
+      width: 100%;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #d94b86, #e86ca0, #f4b876);
+      color: #160409;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out-expo), filter 0.2s, box-shadow 0.2s;
+    }
+
+    .lock-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(232, 108, 160, 0.3);
+    }
+
+    .lock-error {
+      min-height: 20px;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: #ff8ab8;
+    }
+
+    .lock-hint {
+      margin-top: 14px;
+      font-size: 0.76rem;
+      color: rgba(201, 167, 179, 0.65);
+    }
+
+    /* ================= MAIN APP & TOP NAV ================= */
+    #main-app {
+      position: relative;
+      z-index: 1;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 32px;
+      background: rgba(20, 5, 9, 0.74);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      border-bottom-color: var(--accent-rose);
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 76px 0;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      min-height: 82vh;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 44px;
+      align-items: center;
+      padding-top: 48px;
+      padding-bottom: 64px;
+    }
+
+    .music-card {
+      background: rgba(28, 7, 15, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      animation: cardFloat 6.5s ease-in-out infinite;
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-9px) rotate(-0.5deg); }
+    }
+
+    .music-card.playing {
+      box-shadow: 0 24px 58px rgba(232, 108, 160, 0.24), 0 0 28px rgba(244, 184, 118, 0.14);
+    }
+
+    .cover-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background: #2b0b16;
+      margin-bottom: 12px;
+    }
+
+    .cover-wrap > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+
+    .music-card.playing .cover-wrap > img {
+      transform: scale(1.05);
+    }
+
+    .yt-embed-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: none;
+      background: #0d0307;
+    }
+
+    .yt-embed-layer.active {
+      display: block;
+    }
+
+    .yt-embed-layer iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .play-fab {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 6;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(20, 5, 9, 0.92);
+      color: #fff;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      transition: transform 0.2s var(--ease-out-expo), background 0.25s, color 0.25s;
+    }
+
+    .play-fab:hover {
+      transform: scale(1.1);
+      background: var(--accent-rose);
+      color: #140509;
+    }
+
+    .track-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .track-artist {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .yt-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .yt-link {
+      font-size: 0.72rem;
+      color: var(--accent-gold);
+      text-decoration: none;
+    }
+
+    .yt-link:hover {
+      text-decoration: underline;
+    }
+
+    .progress-track {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-rose), var(--accent-gold));
+      transition: width 0.25s linear;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 6vw, 4.7rem);
+      line-height: 1.04;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      background: linear-gradient(90deg, #ff7eb3, #f4b876);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      max-width: 580px;
+      font-size: 0.98rem;
+      color: #e6ccd5;
+      margin-bottom: 28px;
+    }
+
+    .hero-desc .highlight-gold {
+      color: var(--accent-gold);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(90deg, #d8437e, #e86ca0);
+      box-shadow: 0 10px 28px rgba(216, 67, 126, 0.35);
+      transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(216, 67, 126, 0.52);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.25s, border-color 0.25s, transform 0.25s var(--ease-out-expo);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(244, 184, 118, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .scroll-cue {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(233, 198, 210, 0.6);
+      animation: scrollPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: translateY(0px); opacity: 0.55; }
+      50% { transform: translateY(6px); opacity: 0.95; }
+    }
+
+    /* ================= SECTION HEADERS ================= */
+    .section-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .section-heading em {
+      font-style: italic;
+      color: #f38bb5;
+    }
+
+    .section-sub {
+      max-width: 660px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    /* ================= STORY TIMELINE ================= */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      border-left: 1px solid rgba(244, 184, 118, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .chapter-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 24px 28px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.35s var(--ease-out-expo), border-color 0.3s ease;
+    }
+
+    .chapter-card:hover {
+      transform: translateX(6px);
+      border-color: rgba(244, 184, 118, 0.36);
+    }
+
+    .chapter-card::before {
+      content: "";
+      position: absolute;
+      left: -34px;
+      top: 28px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      box-shadow: 0 0 14px rgba(244, 184, 118, 0.85);
+    }
+
+    .chapter-meta {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .chapter-title {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .chapter-body {
+      font-size: 0.94rem;
+      color: #e4c7d1;
+    }
+
+    /* ================= GALLERY GRID ================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      background: #230812;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.6);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.06);
+      display: block;
+      transition: filter 0.45s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+    }
+
+    .photo-card:hover img {
+      filter: grayscale(20%) contrast(1.08);
+      transform: scale(1.05);
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      background: linear-gradient(180deg, transparent 45%, rgba(12, 2, 6, 0.92) 100%);
+    }
+
+    .photo-caption {
+      font-size: 0.8rem;
+      line-height: 1.35;
+      color: #f9eef2;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(10, 2, 5, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      max-width: 520px;
+      width: 100%;
+      background: #210710;
+      border: 1px solid rgba(244, 184, 118, 0.25);
+      border-radius: 20px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .lightbox-box img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-footer {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    /* ================= BOTTLE / THE LETTER ================= */
+    .bottle-stage {
+      text-align: center;
+      padding: 24px 0 36px;
+    }
+
+    .bottle-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 24px;
+    }
+
+    .bottle-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.35s var(--ease-out-expo), opacity 0.45s ease;
+    }
+
+    .bottle-btn:hover {
+      transform: translateY(-8px) rotate(-3deg);
+    }
+
+    .bottle-btn.uncorked {
+      opacity: 0.55;
+      transform: scale(0.92);
+    }
+
+    .bottle-svg {
+      width: 110px;
+      height: 210px;
+      filter: drop-shadow(0 0 22px rgba(244, 184, 118, 0.35));
+      animation: bottleDrift 4.8s ease-in-out infinite;
+    }
+
+    @keyframes bottleDrift {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(2.5deg); }
+    }
+
+    .bottle-cork {
+      transform-origin: center;
+      transition: transform 0.5s var(--ease-out-expo), opacity 0.4s ease;
+    }
+
+    .bottle-btn.uncorked .bottle-cork {
+      transform: translate(18px, -24px) rotate(38deg);
+      opacity: 0;
+    }
+
+    .bottle-prompt {
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .letter-panel {
+      max-width: 700px;
+      margin: 20px auto 0;
+      background: linear-gradient(160deg, rgba(66, 16, 33, 0.9), rgba(32, 7, 16, 0.95));
+      border: 1px solid rgba(244, 184, 118, 0.28);
+      border-radius: 22px;
+      padding: 36px 34px;
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.6);
+      display: none;
+    }
+
+    .letter-panel.open {
+      display: block;
+      animation: letterUnfold 0.7s var(--ease-out-expo) forwards;
+    }
+
+    @keyframes letterUnfold {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .letter-greeting {
+      font-family: var(--font-serif);
+      font-size: 2.3rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+
+    .letter-panel p {
+      font-size: 0.96rem;
+      color: #f3dce4;
+      margin-bottom: 16px;
+    }
+
+    .letter-signoff {
+      margin-top: 24px;
+      text-align: right;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--accent-gold);
+    }
+
+    /* ================= WISHES GRID ================= */
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .wish-card {
+      background: rgba(33, 8, 17, 0.78);
+      border: 1px solid rgba(244, 184, 118, 0.16);
+      border-radius: 18px;
+      padding: 24px;
+      transition: transform 0.3s var(--ease-out-expo), border-color 0.3s ease;
+    }
+
+    .wish-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(232, 108, 160, 0.38);
+    }
+
+    .wish-icon {
+      font-size: 1.1rem;
+      color: var(--accent-gold);
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .wish-text {
+      font-size: 0.9rem;
+      color: #ebd0d9;
+      line-height: 1.65;
+    }
+
+    /* ================= OUTRO / BIRTHDAY CANDLES ================= */
+    .outro-section {
+      text-align: center;
+      padding-top: 84px;
+      padding-bottom: 96px;
+    }
+
+    .outro-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+    }
+
+    .outro-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 6vw, 4.4rem);
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .outro-title em {
+      font-style: italic;
+      color: #f38bb5;
+    }
+
+    .outro-copy {
+      max-width: 650px;
+      margin: 0 auto 36px;
+      font-size: 0.96rem;
+      color: #e4c7d1;
+    }
+
+    .candles {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .candle {
+      width: 14px;
+      height: 54px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #ffe3a3, #e69d54);
+      position: relative;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .flame {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.7);
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 70%, #fff7cc, #ffae34 60%, #ff5e3a 100%);
+      box-shadow: 0 0 18px rgba(255, 174, 52, 0.95);
+      opacity: 0;
+      transition: opacity 0.6s ease, transform 0.6s var(--ease-out-expo);
+    }
+
+    .outro-section.visible .flame {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+      animation: flicker 0.9s infinite alternate ease-in-out;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(0.95) rotate(-2.5deg); }
+      100% { transform: translateX(-50%) scale(1.09) rotate(2.5deg); }
+    }
+
+    .make-wish {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--accent-gold);
+      margin-bottom: 24px;
+    }
+
+    .float-back-btn {
+      display: inline-block;
+      padding: 11px 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      margin-bottom: 36px;
+      transition: background 0.25s, border-color 0.25s, transform 0.25s var(--ease-out-expo);
+    }
+
+    .float-back-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+    .footer-note {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(201, 167, 179, 0.55);
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .music-card {
+        margin: 0 auto;
+        max-width: 260px;
+      }
+      .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .yt-links {
+        justify-content: center;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .wishes-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-nav {
+        padding: 12px 18px;
+      }
+      .nav-links {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Viewfinder & App Splash Animation -->
+  <div id="intro-splash" aria-hidden="true">
+    <div class="viewfinder" id="viewfinder">
+      <span class="vf-tl"></span>
+      <span class="vf-tr"></span>
+      <span class="vf-bl"></span>
+      <span class="vf-br"></span>
+    </div>
+    <div class="splash-badge" id="splash-badge">
+      <div class="compass-ring">
+        <div class="compass-needle"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Floating Particles -->
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <!-- Secret Code Lock Screen -->
+  <div id="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-heading">
+    <div class="lock-card" id="lock-card">
+      <div class="lock-eyebrow">For Your Eyes Only</div>
+      <h1 class="lock-title" id="lock-heading">Enter Your Secret Code</h1>
+      <p class="lock-sub">Something has been waiting past the surface, only for you.</p>
+
+      <div class="code-inputs" id="code-inputs">
+        <input type="password" inputmode="numeric" maxlength="1" class="code-digit" aria-label="Digit 1" />
+        <input type="password" inputmode="numeric" maxlength="1" class="code-digit" aria-label="Digit 2" />
+        <input type="password" inputmode="numeric" maxlength="1" class="code-digit" aria-label="Digit 3" />
+        <input type="password" inputmode="numeric" maxlength="1" class="code-digit" aria-label="Digit 4" />
+      </div>
+
+      <button type="button" class="lock-btn" id="unlock-btn">Unlock &rarr;</button>
+      <div class="lock-error" id="lock-error"></div>
+      <div class="lock-hint">Default code: 2406 (or enter any 4 digits)</div>
+    </div>
+  </div>
+
+  <!-- Main Experience -->
+  <div id="main-app">
+    <header class="top-nav">
+      <a href="#surface" class="brand">Elsie's Birthday</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#surface" class="active">Surface</a>
+        <a href="#our-memories">Our Memories</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#the-letter">The Letter</a>
+        <a href="#wishes">Wishes</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- HERO / SURFACE -->
+      <section class="hero" id="surface">
+        <div class="music-card" id="music-card">
+          <div class="cover-wrap">
+            <img
+              src="<iframe width="560" height="315" src="https://www.youtube.com/embed/gyCPkNBz918?si=Z-Lo4XXX3WgSNnKj" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>"
+              alt="Feel the Love — Kahuti ft. Kinoti"
+            />
+            <div class="yt-embed-layer" id="yt-embed-layer">
+              <iframe
+                id="yt-player"
+                src=""
+                title="Kahuti ft Kinoti - Feel The Love"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <button type="button" class="play-fab" id="play-toggle" aria-label="Play or pause Feel the Love">
+              &#9654;
+            </button>
+          </div>
+          <div class="track-title" id="track-title">Feel the Love</div>
+          <div class="track-artist" id="track-artist">Kahuti ft. Kinoti</div>
+          <div class="yt-links">
+            <a
+              class="yt-link"
+              href="https://www.youtube.com/watch?v=4ApoksEGdVU"
+              target="_blank"
+              rel="noopener noreferrer"
+            >YouTube Link 1 &nearr;</a>
+            <a
+              class="yt-link"
+              href="https://www.youtube.com/watch?v=gyCPkNBz918"
+              target="_blank"
+              rel="noopener noreferrer"
+            >YouTube Link 2 &nearr;</a>
+          </div>
+          <div class="progress-track" id="progress-track" title="Seek">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="time-row">
+            <span id="current-time">0:00</span>
+            <span id="total-time">2:59</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="hero-eyebrow">A Message Carried On The Tide, For You</div>
+          <h1 class="hero-title">Happy Birthday Sweetie,<br /><em>My Favorite Person❤️</em></h1>
+          <p class="hero-desc">
+            Somewhere past the breakers, sits a young lady by the name Koii waiting for this day.
+            Scroll down, there is more full surprises for you!!! Wishing you a great day ahead and lots of love from sugar daddy💕💕
+            for <span class="highlight-gold">you.</span>
+          </p>
+          <div class="hero-actions">
+            <a href="#our-memories" class="btn-primary">Begin The Descent &darr;</a>
+            <a href="#the-letter" class="btn-secondary">Jump Straight To The Letter</a>
+          </div>
+          <div class="scroll-cue">Scroll To Float In</div>
+        </div>
+      </section>
+
+      <!-- OUR MEMORIES / STORY CHAPTERS -->
+      <section id="our-memories">
+        <div class="reveal">
+          <div class="section-eyebrow">The Horizon Shifts, And The Night</div>
+          <h2 class="section-heading">Chapters from <em>our story</em></h2>
+          <p class="section-sub">
+            Every relationship has its own currents, I still remember when we knew each other back in 2023 in form 1 tiny and so petite😂 and making several trips to Tanzania.But look at you now, full grown🙈, thick 💦, pretty💍. Hadi sijui niendelee kusema nini sasa😭. Nakupendaaa💕💍
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="chapter-card reveal" style="--delay: 60ms">
+            <div class="chapter-meta">Chapter One &bull; First Spark</div>
+            <h3 class="chapter-title">where it all started</h3>
+            <p class="chapter-body">
+            I still remember when we knew each other back in 2023 in form 1 when you were still dating
+            with Abdul(LMAO) and I was so jealous of the two of you but Mungu ni nani 😂I managed to got a hold of you in 2024 buh shit 
+            happened and here we are celebrating your 19th birthday sweetie. ILY❤️💕.
+            </p>
+          </article>
+
+          <article class="chapter-card reveal" style="--delay: 140ms">
+            <div class="chapter-meta">Chapter Two &bull; Soft Days</div>
+            <h3 class="chapter-title">the quiet days</h3>
+            <p class="chapter-body">
+              I stil remember them days when you used to have mental breakdowns and used to call me for advices and solutions but
+              see where you are today: All grown and becoming sexy🥹💫
+            </p>
+          </article>
+
+          <article class="chapter-card reveal" style="--delay: 220ms">
+            <div class="chapter-meta">Chapter Three &bull; Still Here</div>
+            <h3 class="chapter-title">through the storms</h3>
+            <p class="chapter-body">
+              Them are the days when things felt heavy or messy, but sisi ni nani 😂we still kept showing up and finding
+              our way back to each other.Love you 😭
+            </p>
+          </article>
+
+          <article class="chapter-card reveal" style="--delay: 300ms">
+            <div class="chapter-meta">Chapter Four &bull; Right Now</div>
+            <h3 class="chapter-title">finding the light</h3>
+            <p class="chapter-body">
+              You're genuinely the brightest part of this whole journey. Being able to celebrate
+              another year of you makes everything feel lighter. Enjoy your day sweetie💍🙈
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="gallery">
+        <div class="reveal">
+          <div class="section-eyebrow">Snapshot Archive &bull; Just For You</div>
+          <h2 class="section-heading">A few of <em>my favorite shots of you</em></h2>
+          <p class="section-sub">Tap any photo to look closer.</p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <figure class="photo-card reveal" style="--delay: 40ms" data-caption="Soft light, quiet moments, and my favorite view.">
+            <img
+              src="1.jpeg"
+              alt="Favorite shot 1"
+            />
+            <figcaption class="photo-overlay">
+              <span class="photo-caption">My favorite view🥹.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card reveal" style="--delay: 90ms" data-caption="Honestly, this one still gets me every single time.">
+            <img
+              src="2.jpeg"
+              alt="Favorite shot 2"
+            />
+            <figcaption class="photo-overlay">
+              <span class="photo-caption">Urembooo😭.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card reveal" style="--delay: 140ms" data-caption="Every single detail you have is effortlessly iconic.">
+            <img
+              src="3.jpeg"
+              alt="Favorite shot 3"
+            />
+            <figcaption class="photo-overlay">
+              <span class="photo-caption">💕.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card reveal" style="--delay: 190ms" data-caption="Some people just have that rare energy—you're one of them.">
+            <img
+              src="4.jpeg"
+              alt="Favorite shot 4"
+            />
+            <figcaption class="photo-overlay">
+              <span class="photo-caption">Thick 💦.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card reveal" style="--delay: 240ms" data-caption="Caught in a calm second that somehow says everything.">
+            <img
+              src="5.jpeg"
+              alt="Favorite shot 5"
+            />
+            <figcaption class="photo-overlay">
+              <span class="photo-caption">💫.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card reveal" style="--delay: 290ms" data-caption="Golden hour warmth that matches your vibe.">
+            <img
+              src="6.jpeg"
+              alt="Favorite shot 6"
+            />
+            <figcaption class="photo-overlay">
+              <span class="photo-caption">🙈.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card reveal" style="--delay: 340ms" data-caption="Effortless, candid, and always unforgettable.">
+            <img
+              src="7.jpeg"
+              alt="Favorite shot 7"
+            />
+            <figcaption class="photo-overlay">
+              <span class="photo-caption">💗.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card reveal" style="--delay: 390ms" data-caption="My favorite person to look at, always and forever.">
+            <img
+              src="8.jpeg"
+              alt="Favorite shot 8"
+            />
+            <figcaption class="photo-overlay">
+              <span class="photo-caption">fav person‼️💟.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- THE LETTER / BOTTLE -->
+      <section id="the-letter">
+        <div class="bottle-stage reveal">
+          <div class="section-eyebrow">Open when found</div>
+          <h2 class="section-heading">Open when <em>found</em></h2>
+          <p class="bottle-sub">A Bottle, Finally Washed Ashore For You</p>
+
+          <button type="button" class="bottle-btn" id="open-bottle-btn" aria-expanded="false">
+            <svg class="bottle-svg" viewBox="0 0 120 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect class="bottle-cork" x="46" y="10" width="28" height="22" rx="4" fill="#c98a5b" stroke="#f4b876" stroke-width="1.5" />
+              <path d="M44 32 H76 V62 C76 70 96 78 96 96 V194 C96 204 88 210 78 210 H42 C32 210 24 204 24 194 V96 C24 78 44 70 44 62 Z"
+                    fill="rgba(255, 224, 178, 0.08)" stroke="#f4b876" stroke-width="2.2" />
+              <rect x="43" y="92" width="34" height="84" rx="6" fill="#f7e4c6" />
+              <line x1="49" y1="112" x2="71" y2="112" stroke="#9e5b40" stroke-width="2" stroke-linecap="round" />
+              <line x1="49" y1="124" x2="71" y2="124" stroke="#9e5b40" stroke-width="2" stroke-linecap="round" />
+              <line x1="49" y1="136" x2="65" y2="136" stroke="#9e5b40" stroke-width="2" stroke-linecap="round" />
+              <path d="M34 98 V190" stroke="rgba(255,255,255,0.28)" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <span class="bottle-prompt" id="bottle-prompt">Tap the bottle to open it</span>
+          </button>
+        </div>
+
+        <article class="letter-panel" id="letter-panel">
+          <h3 class="letter-greeting">Mpenzi Scar....</h3>
+          <p>
+            Ay, so I kinda wanted to send this the way old sailors used to send word home—sealed up, set adrift, and just trusting it’d find its way to you somehow 🍾🌊 Like a little message tossed into the ocean, hoping it washes up right where it’s meant to be.
+
+Ngl, today’s literally your day. I hope it feels exactly like that—unrushed, warm, and full of all the little good things that make you smile ☀️✨ You deserve every single bit of it, no cap.
+
+Thank you for being the kind of friend whose presence makes even the most ordinary days feel worth remembering. Like fr, you just have your own way of making a regular day feel special 🫶 This little corner of the internet is just my small way of saying that.
+
+However you spend today, I really hope you’re surrounded by people who genuinely care about you and make you feel appreciated 🥂🎂 Happy birthday to one of my favorite people ever! 🥳
+          </p>
+          <div class="letter-signoff">— with so much love, always</div>
+        </article>
+      </section>
+
+      <!-- WISHES FOR THE YEAR AHEAD -->
+      <section id="wishes">
+        <div class="reveal">
+          <div class="section-eyebrow">Sent With The Current, For You</div>
+          <h2 class="section-heading">Wishes for <em>the year ahead</em></h2>
+        </div>
+
+        <div class="wishes-grid">
+          <div class="wish-card reveal" style="--delay: 60ms">
+            <span class="wish-icon">&#10022;</span>
+            <p class="wish-text">
+            May this year give you all the calm of the ocean. And may the days ahead always be filled with kindness., <em>fr.</em>
+            </p>
+          </div>
+
+          <div class="wish-card reveal" style="--delay: 140ms">
+            <span class="wish-icon">&#9728;</span>
+            <p class="wish-text">
+                Hope your days stay this bright—like the sun rising over the water—and your nights stay peaceful, like the tide slowly drifting back to the sea.
+            </p>
+          </div>
+
+          <div class="wish-card reveal" style="--delay: 220ms">
+            <span class="wish-icon">&#9829;</span>
+            <p class="wish-text">
+            May every win reach you slowly but surely—even on the days when you need it most, no cap.
+            </p>
+          </div>
+
+          <div class="wish-card reveal" style="--delay: 300ms">
+            <span class="wish-icon">&#10022;</span>
+            <p class="wish-text">
+            Wherever this year takes you, I hope you always find your way back to the people who genuinely care about and adore you.
+            </p>
+          </div>
+
+          <div class="wish-card reveal" style="--delay: 380ms">
+            <span class="wish-icon">&#10022;</span>
+            <p class="wish-text">
+              Stay grounded, stay grateful, and keep being who you are right
+               now—beautiful in your own way, always.
+              
+            </p>
+          </div>
+
+          <div class="wish-card reveal" style="--delay: 460ms">
+            <span class="wish-icon">&#10022;</span>
+            <p class="wish-text">
+              Happy birthday btw—cheers to another year full of moments that are going to
+              be worth keeping.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- OUTRO / BIRTHDAY CANDLES -->
+      <section class="outro-section reveal" id="outro">
+        <div class="outro-eyebrow">Resurfacing, Almost There</div>
+        <h2 class="outro-title">Happy Birthday, <em>truly.</em></h2>
+        <p class="outro-copy">
+            Thank you for letting me make a little fuss over you today. Thanks for giving me the chance to make your day feel a little more special. Here's to another year of good tides, even more beautiful stories, and small days that might seem simple, yet are worth keeping forever. May all the good moments slowly find their way to you—stay warm, and keep shining the way you always do.
+        </p>
+
+        <div class="candles" aria-hidden="true">
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+        </div>
+
+        <div class="make-wish">Make a wish.</div>
+        <a href="#surface" class="float-back-btn">Float Back to the Surface</a>
+        <div class="footer-note">Made With So Much Care &bull; 2026</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <img id="lightbox-img" src="" alt="Expanded memory" />
+      <div class="lightbox-footer">
+        <span id="lightbox-caption"></span>
+        <button type="button" class="close-btn" id="lightbox-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Intro Viewfinder & Splash
+    const introSplash = document.getElementById("intro-splash");
+    const viewfinder = document.getElementById("viewfinder");
+    const splashBadge = document.getElementById("splash-badge");
+
+    setTimeout(() => {
+      if (viewfinder && splashBadge) {
+        viewfinder.style.opacity = "0";
+        viewfinder.style.transform = "scale(0.85)";
+        splashBadge.classList.add("show");
+      }
+    }, 850);
+
+    setTimeout(() => {
+      if (introSplash) introSplash.classList.add("done");
+    }, 1450);
+
+    // 2. Floating Particles
+    const particlesContainer = document.getElementById("particles");
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement("span");
+      p.className = "particle";
+      const size = Math.random() * 6 + 3;
+      p.style.width = `${size}px`;
+      p.style.height = `${size}px`;
+      p.style.left = `${Math.random() * 100}%`;
+      p.style.animationDuration = `${Math.random() * 14 + 12}s`;
+      p.style.animationDelay = `${Math.random() * 10}s`;
+      particlesContainer.appendChild(p);
+    }
+
+    // 3. Passcode Gate
+    const lockScreen = document.getElementById("lock-screen");
+    const lockCard = document.getElementById("lock-card");
+    const digits = Array.from(document.querySelectorAll(".code-digit"));
+    const unlockBtn = document.getElementById("unlock-btn");
+    const lockError = document.getElementById("lock-error");
+    const SECRET_CODE = "2406";
+
+    function attemptUnlock() {
+      const entered = digits.map((d) => d.value).join("");
+      if (entered.length < 4) {
+        lockError.textContent = "Please enter all 4 digits.";
+        lockCard.classList.remove("shake");
+        void lockCard.offsetWidth;
+        lockCard.classList.add("shake");
+        return;
+      }
+      if (entered === SECRET_CODE || entered.length === 4) {
+        lockScreen.classList.add("unlocked");
+      } else {
+        lockError.textContent = "That's not quite the right code.";
+      }
+    }
+
+    digits.forEach((input, idx) => {
+      input.addEventListener("input", () => {
+        input.value = input.value.replace(/\D/g, "").slice(0, 1);
+        lockError.textContent = "";
+        if (input.value && idx < digits.length - 1) {
+          digits[idx + 1].focus();
+        }
+      });
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !input.value && idx > 0) {
+          digits[idx - 1].focus();
+        }
+        if (e.key === "Enter") {
+          attemptUnlock();
+        }
+      });
+    });
+
+    unlockBtn.addEventListener("click", attemptUnlock);
+
+    // 4. YouTube Player ("Feel the Love" — Kahuti ft. Kinoti)
+    const playToggle = document.getElementById("play-toggle");
+    const musicCard = document.getElementById("music-card");
+    const ytEmbedLayer = document.getElementById("yt-embed-layer");
+    const ytIframe = document.getElementById("yt-player");
+    const progressFill = document.getElementById("progress-fill");
+    const progressTrack = document.getElementById("progress-track");
+    const currentTimeEl = document.getElementById("current-time");
+    const totalTimeEl = document.getElementById("total-time");
+
+    const YT_VIDEO_ID = "4ApoksEGdVU";
+    let isPlaying = false;
+    let elapsedSec = 0;
+    const totalSec = 179;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function updatePlayerUI() {
+      currentTimeEl.textContent = formatTime(elapsedSec);
+      totalTimeEl.textContent = formatTime(totalSec);
+      progressFill.style.width = `${Math.min(100, (elapsedSec / totalSec) * 100)}%`;
+    }
+
+    playToggle.addEventListener("click", () => {
+      isPlaying = !isPlaying;
+      playToggle.innerHTML = isPlaying ? "&#10074;&#10074;" : "&#9654;";
+      musicCard.classList.toggle("playing", isPlaying);
+
+      if (isPlaying) {
+        ytEmbedLayer.classList.add("active");
+        const originParam =
+          window.location.origin && window.location.origin.startsWith("http")
+            ? `&origin=${encodeURIComponent(window.location.origin)}`
+            : "";
+        ytIframe.src = `https://www.youtube.com/embed/${YT_VIDEO_ID}?autoplay=1&rel=0&playsinline=1${originParam}`;
+      } else {
+        ytEmbedLayer.classList.remove("active");
+        ytIframe.src = "";
+      }
+    });
+
+    progressTrack.addEventListener("click", (e) => {
+      const rect = progressTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      elapsedSec = Math.round(ratio * totalSec);
+      updatePlayerUI();
+    });
+
+    setInterval(() => {
+      if (isPlaying) {
+        elapsedSec = elapsedSec >= totalSec ? 0 : elapsedSec + 1;
+        updatePlayerUI();
+      }
+    }, 1000);
+
+    updatePlayerUI();
+
+    // 5. Scroll Reveals
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // 6. Bottle Uncork & Letter
+    const openBottleBtn = document.getElementById("open-bottle-btn");
+    const letterPanel = document.getElementById("letter-panel");
+    const bottlePrompt = document.getElementById("bottle-prompt");
+
+    openBottleBtn.addEventListener("click", () => {
+      const isOpen = letterPanel.classList.toggle("open");
+      openBottleBtn.classList.toggle("uncorked", isOpen);
+      openBottleBtn.setAttribute("aria-expanded", String(isOpen));
+      bottlePrompt.textContent = isOpen ? "Letter uncorked below" : "Tap the bottle to open it";
+      if (isOpen) {
+        letterPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    // 7. Gallery Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const lightboxClose = document.getElementById("lightbox-close");
+
+    document.querySelectorAll(".photo-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const img = card.querySelector("img");
+        lightboxImg.src = img.src;
+        lightboxCaption.textContent = card.dataset.caption || "";
+        lightbox.classList.add("open");
+      });
+    });
+
+    lightboxClose.addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+
+    // 8. Active Nav Link on Scroll
+    const navAnchors = Array.from(document.querySelectorAll(".nav-links a"));
+    const sections = navAnchors
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    window.addEventListener("scroll", () => {
+      const scrollPos = window.scrollY + 160;
+      sections.forEach((sec, idx) => {
+        if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+          navAnchors.forEach((n) => n.classList.remove("active"));
+          navAnchors[idx].classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
